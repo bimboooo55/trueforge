@@ -114,6 +114,7 @@ async function toolNamesSentToModel(input: {
   const create = jest.fn().mockImplementation(() => textReplyStream('ok'));
   const thread = new AgentThread({
     lastUsedModel: null,
+    resolveLastUsedModel: null,
     threadId: 'main',
     title: 'Main',
     tracing: NOOP_AGENT_TRACING,
@@ -128,6 +129,7 @@ async function toolNamesSentToModel(input: {
           client: { create, createNonStream: jest.fn() },
           name: TEST_MODEL_NAME,
         },
+        autoRouted: false,
         decision: null,
       }),
     context: [{ role: 'user', content: 'hi' }],

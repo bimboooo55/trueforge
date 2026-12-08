@@ -32,6 +32,7 @@ function makeAuthBlockedThread(threadId: string): AgentThread {
   };
   const input: AgentThreadConstructorInput = {
     lastUsedModel: null,
+    resolveLastUsedModel: null,
     definition: {
       instruction: undefined,
       messages: [{ role: 'user', content: 'continue' }],
@@ -48,6 +49,7 @@ function makeAuthBlockedThread(threadId: string): AgentThread {
           },
           name: TEST_MODEL_NAME,
         },
+        autoRouted: false,
         decision: null,
       }),
     threadId,

@@ -227,9 +227,10 @@ export interface AgentThreadSnapshot {
   capability_state: CapabilityState | null;
 }
 
-/** What `resolveModel` yields: the model, plus the routing decision when model routing chose it. */
+/** Model for this thread. `autoRouted` is true when its model calls go through auto routing, even if the thread keeps the model it already had. */
 export interface ModelResolution {
   model: AgentModel;
+  autoRouted: boolean;
   decision: DecisionModelChoice | null;
 }
 
@@ -255,6 +256,11 @@ export interface AgentThreadConstructorInput {
   capabilityState?: CapabilityState | undefined;
   /** Model this thread last ran on. Null when it has not run before. */
   lastUsedModel: ModelSnapshot | null;
+  /**
+   * Rebuilds the model this thread last ran on, so its context can be compacted on that model before the thread
+   * switches away. Null when the thread has not run before. Only called if that compaction is needed.
+   */
+  resolveLastUsedModel: (() => Promise<ModelResolution>) | null;
   tracing: AgentTracing;
   logger: Logger;
 }

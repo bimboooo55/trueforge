@@ -46,6 +46,7 @@ async function runUntilDone({
   };
   const thread = new AgentThread({
     lastUsedModel: null,
+    resolveLastUsedModel: null,
     threadId: 'main',
     title: 'Main',
     tracing: NOOP_AGENT_TRACING,
@@ -61,6 +62,7 @@ async function runUntilDone({
           name: TEST_MODEL_NAME,
           ...(modelParams !== undefined ? { params: modelParams } : {}),
         },
+        autoRouted: false,
         decision: null,
       }),
     context: [{ role: 'user', content: 'hi' }],

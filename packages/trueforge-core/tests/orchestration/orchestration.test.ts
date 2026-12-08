@@ -40,6 +40,7 @@ describe('orchestration: mocked LLM and no tools', () => {
   it('sends a user message and finishes the thread with a text reply', async () => {
     const thread = new AgentThread({
       lastUsedModel: null,
+      resolveLastUsedModel: null,
       definition: {
         instruction: INSTRUCTION,
         messages: undefined,
@@ -56,6 +57,7 @@ describe('orchestration: mocked LLM and no tools', () => {
             },
             name: TEST_MODEL_NAME,
           },
+          autoRouted: false,
           decision: null,
         }),
       threadId: THREAD_ID,

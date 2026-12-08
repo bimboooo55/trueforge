@@ -4,12 +4,12 @@ import type {
   ThreadContextCompactionStartedEvent,
   ThreadOverwriteContextEvent,
 } from '../events/schema';
-import type { AgentModel } from '../runtime/AgentModel';
 import type {
   AgentThreadAppendContext,
   ContextMessage,
   InternalCapabilityStateEvent,
   InternalPassthroughEvent,
+  ModelResolution,
 } from '../runtime/AgentThread.types';
 import type { CurrentContextUsage } from '../runtime/contextUsage';
 import type { HarnessSandbox } from '../sandbox/Sandbox';
@@ -23,9 +23,7 @@ export interface AgentThreadContext {
 }
 
 /** Thread state for hooks that run while the thread executes on a model. */
-export interface AgentThreadExecutionContext extends AgentThreadContext {
-  model: AgentModel;
-}
+export interface AgentThreadExecutionContext extends AgentThreadContext, ModelResolution {}
 
 export type AgentContextProcessorOverwriteContext = Omit<ThreadOverwriteContextEvent, 'thread_id'>;
 
@@ -53,6 +51,17 @@ export interface PreSendContextProcessor {
 // NOTE: Saved in Redis, Saved in AgentThread in memory. Persisted accross Agent Loop.
 export interface PreLLMAgentContextProcessor {
   processPreLLM(execution: Readonly<AgentThreadExecutionContext>): AsyncIterable<AgentContextProcessorOutput>;
+}
+
+/**
+ * Runs when routing switches the thread to a different model, before the switch is recorded.
+ * `execution.model` is the incoming model; `resolvePreviousModel` rebuilds the outgoing one on demand.
+ */
+export interface PreModelSwitchContextProcessor {
+  processPreModelSwitch(
+    execution: Readonly<AgentThreadExecutionContext>,
+    resolvePreviousModel: () => Promise<ModelResolution>,
+  ): AsyncIterable<AgentContextProcessorOutput>;
 }
 
 export interface PostToolCallAgentContextProcessor {
